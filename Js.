@@ -1,0 +1,48 @@
+let totalBuy = 0;
+let totalSell = 0;
+let totalProfit = 0;
+
+function addEntry() {
+  let item = document.getElementById("item").value;
+  let buyPrice = parseFloat(document.getElementById("buyPrice").value);
+  let sellPrice = parseFloat(document.getElementById("sellPrice").value);
+  let quantity = parseInt(document.getElementById("quantity").value);
+
+  if (!item || isNaN(buyPrice) || isNaN(sellPrice) || isNaN(quantity)) {
+    alert("Please fill all fields correctly!");
+    return;
+  }
+
+  let totalBuyEntry = buyPrice * quantity;
+  let totalSellEntry = sellPrice * quantity;
+  let profit = totalSellEntry - totalBuyEntry;
+
+  // Update totals
+  totalBuy += totalBuyEntry;
+  totalSell += totalSellEntry;
+  totalProfit += profit;
+
+  // Add row to table
+  let table = document.getElementById("entryTable");
+  let row = table.insertRow();
+  row.innerHTML = `
+    <td>${item}</td>
+    <td>${buyPrice}</td>
+    <td>${sellPrice}</td>
+    <td>${quantity}</td>
+    <td>${totalBuyEntry}</td>
+    <td>${totalSellEntry}</td>
+    <td>${profit}</td>
+  `;
+
+  // Update summary
+  document.getElementById("totalBuy").textContent = totalBuy;
+  document.getElementById("totalSell").textContent = totalSell;
+  document.getElementById("totalProfit").textContent = totalProfit;
+
+  // Clear input fields
+  document.getElementById("item").value = "";
+  document.getElementById("buyPrice").value = "";
+  document.getElementById("sellPrice").value = "";
+  document.getElementById("quantity").value = "";
+}
