@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Management Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <h1>Business Management Tool</h1>
+
+    <!-- Input Form -->
+    <div class="form-container">
+      <input type="text" id="item" placeholder="Item name">
+      <input type="number" id="buyPrice" placeholder="Buy Price">
+      <input type="number" id="sellPrice" placeholder="Sell Price">
+      <input type="number" id="quantity" placeholder="Quantity">
+      <button onclick="addEntry()">Add Entry</button>
+    </div>
+
+    <!-- Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Buy Price</th>
+          <th>Sell Price</th>
+          <th>Quantity</th>
+          <th>Total Buy</th>
+          <th>Total Sell</th>
+          <th>Profit</th>
+        </tr>
+      </thead>
+      <tbody id="entryTable"></tbody>
+    </table>
+
+    <!-- Summary -->
+    <div class="summary">
+      <p>Total Investment: <span id="totalBuy">0</span></p>
+      <p>Total Sales: <span id="totalSell">0</span></p>
+      <p>Total Profit: <span id="totalProfit">0</span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
